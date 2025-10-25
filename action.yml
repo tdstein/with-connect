@@ -18,16 +18,11 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Checkout with-connect
-      uses: actions/checkout@v5
-      with:
-        path: .with-connect-action
-
     - name: Set up uv
       uses: astral-sh/setup-uv@v7
       with:
         activate-environment: true
-        working-directory: .with-connect-action
+        working-directory: ${{ github.action_path }}
 
     - name: Install with-connect
       shell: bash
@@ -35,12 +30,12 @@ runs:
 
     - name: Create license file
       shell: bash
-      run: echo "${{ inputs.connect-license }}" > ../rstudio-connect.lic
+      run: echo "${{ inputs.connect-license }}" > ${{ github.workspace }}/rstudio-connect.lic
 
     - name: Deploy to Connect
       shell: bash
       run: |
-        cd ..
+        cd ${{ github.workspace }}
         ARGS="--version ${{ inputs.connect-version }}"
         if [ -n "${{ inputs.config-file }}" ]; then
           ARGS="$ARGS --config ${{ inputs.config-file }}"
