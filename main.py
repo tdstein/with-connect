@@ -128,12 +128,9 @@ def main():
                     if "=" in env_var:
                         key, value = env_var.split("=", 1)
                         env[key] = value
-            result = subprocess.run(args.command, check=True, text=True, capture_output=True, env=env)
-            print(result.stdout)
-            if result.stderr:
-                print(f"Command stderr: {result.stderr}")
+            result = subprocess.run(args.command, check=True, env=env)
+            exit_code = result.returncode
         except subprocess.CalledProcessError as e:
-            print(f"Command failed with exit code {e.returncode}: {e.stderr}")
             exit_code = e.returncode
 
     container.stop()
