@@ -25,18 +25,22 @@ runs:
 
     - name: Set up uv
       uses: astral-sh/setup-uv@v7
+      with:
+        activate-environment: true
+        working-directory: .with-connect-action
 
     - name: Install with-connect
       shell: bash
-      run: uv pip install --system .with-connect-action
+      run: uv pip install .
 
     - name: Create license file
       shell: bash
-      run: echo "${{ inputs.connect-license }}" > rstudio-connect.lic
+      run: echo "${{ inputs.connect-license }}" > ../rstudio-connect.lic
 
     - name: Deploy to Connect
       shell: bash
       run: |
+        cd ..
         ARGS="--version ${{ inputs.connect-version }}"
         if [ -n "${{ inputs.config-file }}" ]; then
           ARGS="$ARGS --config ${{ inputs.config-file }}"
