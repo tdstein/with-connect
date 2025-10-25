@@ -26,16 +26,15 @@ runs:
 
     - name: Install with-connect
       shell: bash
-      run: uv pip install .
+      run: uv pip install ${{ github.action_path }}
 
     - name: Create license file
       shell: bash
-      run: echo "${{ inputs.connect-license }}" > ${{ github.workspace }}/rstudio-connect.lic
+      run: echo "${{ inputs.connect-license }}" > rstudio-connect.lic
 
     - name: Deploy to Connect
       shell: bash
       run: |
-        cd ${{ github.workspace }}
         ARGS="--version ${{ inputs.connect-version }}"
         if [ -n "${{ inputs.config-file }}" ]; then
           ARGS="$ARGS --config ${{ inputs.config-file }}"
