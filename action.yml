@@ -21,21 +21,21 @@ runs:
     - name: Checkout with-connect
       uses: actions/checkout@v5
       with:
-        repository: tdstein/with-connect
+        repository: ${{ github.repository }}
         ref: ${{ github.action_ref }}
         path: .with-connect-action
-    
+
     - name: Set up uv
       uses: astral-sh/setup-uv@v7
-    
+
     - name: Install with-connect
       shell: bash
       run: uv pip install --system .with-connect-action
-    
+
     - name: Create license file
       shell: bash
       run: echo "${{ inputs.connect-license }}" > rstudio-connect.lic
-    
+
     - name: Deploy to Connect
       shell: bash
       run: |
